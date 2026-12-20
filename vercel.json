@@ -1,0 +1,6 @@
+{
+  "$comment": "Frontend-only preview. VALOGUN's online server needs a persistent Node process (Railway/Render/Docker). On Vercel only offline/guest play works; login and online rooms will not. See README.",
+  "outputDirectory": "public",
+  "framework": null,
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

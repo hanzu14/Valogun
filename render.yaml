@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: valogun
+    runtime: node
+    plan: free
+    buildCommand: echo "VALOGUN needs no build step"
+    startCommand: node server/server.mjs
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /opt/render/project/src/data
+    # NOTE: free plan has no persistent disk, so accounts/coins reset on
+    # redeploy or restart. For permanent accounts use a paid plan and add:
+    # disk:
+    #   name: valogun-data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1

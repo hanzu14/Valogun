@@ -1,0 +1,12 @@
+{
+  "name": "valogun",
+  "version": "1.0.0",
+  "description": "VALOGUN — tactical FPS shooting game website (offline bots + online rooms). Plain Node.js, zero dependencies.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/server.mjs",
+    "test": "node test/smoke.mjs"
+  }
+}
