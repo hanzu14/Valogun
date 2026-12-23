@@ -69,9 +69,18 @@ async function handleAction(req, res) {
 }
 
 function serveStatic(req, res, urlPath) {
-  const rel = decodeURIComponent(urlPath === "/" ? "/index.html" : urlPath);
-  const file = path.normalize(path.join(PUBLIC_DIR, rel));
-  if (!file.startsWith(PUBLIC_DIR)) { res.writeHead(403); return res.end("Forbidden"); }
+  let rel;
+  try {
+    rel = decodeURIComponent(urlPath === "/" ? "/index.html" : urlPath);
+  } catch {
+    res.writeHead(400);
+    return res.end("Invalid URL path");
+  }
+  const file = path.resolve(PUBLIC_DIR, "." + rel);
+  if (file !== PUBLIC_DIR && !file.startsWith(PUBLIC_DIR + path.sep)) {
+    res.writeHead(403);
+    return res.end("Forbidden");
+  }
   fs.readFile(file, (err, data) => {
     if (err) {
       // SPA fallback: unknown paths load the game.
